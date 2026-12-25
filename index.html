@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Official Web Portal of L. N. Mishra Institute of Economic Development &amp; Social Change, Patna</title>
+  <link rel="icon" href="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/lnmilogo-removebg-preview-150x150.png" sizes="32x32" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased">
+  <div id="siteShell" class="site-shell min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-primary-dark-custom text-slate-200 text-xs border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="#top" class="hover:text-amber-300 transition">Home</a>
+          <span class="opacity-40">|</span>
+          <a href="#important-links" class="hover:text-amber-300 transition">Important Links</a>
+          <span class="opacity-40">|</span>
+          <button type="button" data-open-modal="inquiryModal" class="hover:text-amber-300 transition">Inquiry Form</button>
+          <span class="opacity-40">|</span>
+          <button type="button" data-open-modal="grievanceModal" class="hover:text-amber-300 transition">Open Grievance</button>
+          <span class="opacity-40">|</span>
+          <button type="button" data-open-modal="trackGrievanceModal" class="hover:text-amber-300 transition">Track Grievance</button>
+          <span class="opacity-40">|</span>
+          <button type="button" data-open-modal="feedbackModal" class="hover:text-amber-300 transition">Feedback</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="fontDecBtn" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 font-semibold" title="Decrease font size">A-</button>
+          <button type="button" id="fontResetBtn" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 font-semibold" title="Reset font size">A</button>
+          <button type="button" id="fontIncBtn" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 font-semibold" title="Increase font size">A+</button>
+          <button type="button" data-open-modal="settingsModal" class="ml-1 px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 font-semibold hover:bg-amber-400 transition flex items-center gap-1">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Institutional Header with Real LNMI Logo & Official 4-Logo-in-1 Strip -->
+    <header id="top" class="surface-card border-b-4 border-gold-custom">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full bg-white p-1.5 border-2 border-gold-custom shadow-sm flex items-center justify-center overflow-hidden">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/lnmilogo-removebg-preview.png" alt="LNMI Patna Official Logo" data-fallback-img="1" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-2xl font-extrabold text-primary-custom leading-tight">
+              L. N. Mishra Institute of Economic Development &amp; Social Change, Patna
+            </h1>
+            <p class="text-sm sm:text-base font-semibold text-accent-custom mt-0.5">
+              ललित नारायण मिश्र आर्थिक विकास एवं सामाजिक परिवर्तन संस्थान, पटना
+            </p>
+            <p class="text-xs sm:text-sm text-muted-custom mt-1">
+              1, Nehru Marg, Patna-800001 &bull; An Autonomous Institute fully owned by Govt. of Bihar
+            </p>
+            <p class="text-xs text-muted-custom">
+              Affiliated to Aryabhatta Knowledge University, Patna and Approved by AICTE, Govt. of India
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center lg:items-end gap-2 shrink-0">
+          <img src="assets/4-logo-in-1.png" alt="AKU, AICTE, Bihar Govt, and IIC Official Logos" class="h-14 sm:h-16 w-auto max-w-full object-contain rounded bg-white p-1 border border-slate-200" />
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-700"></i>
+            Top 15 B-School of Eastern India (Times B-School Survey)
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="bg-primary-custom text-white sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-12">
+          <div class="hidden xl:flex items-center gap-0.5 text-xs font-semibold">
+            <a href="#top" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Home</a>
+
+            <div class="relative nav-item-group">
+              <button type="button" class="px-2.5 py-2 rounded hover:bg-white/15 transition flex items-center gap-1">
+                About Us <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </button>
+              <div class="nav-dropdown-panel surface-card border rounded-lg shadow-xl py-1.5 text-xs">
+                <a href="#about-section" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">About Institute</a>
+                <button type="button" data-info-topic="mission" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Mission &amp; Vision</button>
+                <a href="#leadership-section" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Chairman's Message</a>
+                <a href="#leadership-section" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Acting Chairman's Message</a>
+                <a href="#leadership-section" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Director's Message</a>
+                <a href="#leadership-section" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Registrar's Message</a>
+                <a href="#footer-contact" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Contact Us</a>
+              </div>
+            </div>
+
+            <div class="relative nav-item-group">
+              <button type="button" class="px-2.5 py-2 rounded hover:bg-white/15 transition flex items-center gap-1">
+                Academics <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </button>
+              <div class="nav-dropdown-panel surface-card border rounded-lg shadow-xl py-1.5 text-xs">
+                <button type="button" data-info-topic="academics" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Department &amp; Programmes</button>
+                <button type="button" data-info-topic="academics" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Disciplinary Rule &amp; Anti Ragging</button>
+                <a href="#notice-board-section" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Admission &amp; Fee Notice</a>
+                <a href="#important-links" class="block px-4 py-2 hover:bg-slate-100 text-primary-custom">Academic Calendar &amp; Syllabus</a>
+              </div>
+            </div>
+
+            <a href="#leadership-section" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Administration</a>
+            <a href="#notice-board-section" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Admission</a>
+            <a href="#services-section" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Library</a>
+            <button type="button" data-info-topic="examForm" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Examination</button>
+            <button type="button" data-info-topic="facilities" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Facilities</button>
+            <a href="#placement-section" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Placement</a>
+            <button type="button" data-info-topic="collaboration" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Collaboration</button>
+            <a href="#gallery-section" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Gallery</a>
+            <button type="button" data-info-topic="affiliation" class="px-2.5 py-2 rounded hover:bg-white/15 transition">Affiliation</button>
+
+            <div class="relative nav-item-group">
+              <button type="button" class="ml-1 px-3 py-1.5 rounded bg-accent-custom hover:brightness-110 transition flex items-center gap-1">
+                LMS Login <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </button>
+              <div class="nav-dropdown-panel surface-card border rounded-lg shadow-xl py-1.5 text-xs right-0 left-auto">
+                <button type="button" data-open-modal="lmsLoginModal" data-login-role="Student Login" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Student Login</button>
+                <button type="button" data-open-modal="lmsLoginModal" data-login-role="Faculty Login" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Faculty Login</button>
+                <button type="button" data-open-modal="lmsLoginModal" data-login-role="Alumni Login" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Alumni Login</button>
+                <button type="button" data-open-modal="lmsLoginModal" data-login-role="Admin Panel" class="w-full text-left block px-4 py-2 hover:bg-slate-100 text-primary-custom">Admin Panel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile / Tablet Navigation Bar -->
+          <div class="flex xl:hidden items-center justify-between w-full">
+            <span class="text-sm font-bold tracking-wide">LNMI Patna Navigation</span>
+            <div class="flex items-center gap-2">
+              <button type="button" data-open-modal="lmsLoginModal" data-login-role="Student Login" class="px-2.5 py-1 rounded bg-accent-custom text-xs font-semibold">LMS Login</button>
+              <button type="button" id="mobileMenuBtn" class="p-1.5 rounded bg-white/10 hover:bg-white/20" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileNavPanel" class="hidden xl:hidden pb-3 pt-1 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-medium">
+          <a href="#top" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Home</a>
+          <a href="#about-section" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">About Us</a>
+          <button type="button" data-info-topic="academics" class="text-left px-3 py-2 rounded bg-white/10 hover:bg-white/20">Academics</button>
+          <a href="#leadership-section" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Administration</a>
+          <a href="#notice-board-section" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Admission &amp; Notices</a>
+          <a href="#services-section" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Library &amp; Services</a>
+          <button type="button" data-info-topic="examForm" class="text-left px-3 py-2 rounded bg-white/10 hover:bg-white/20">Examination</button>
+          <button type="button" data-info-topic="facilities" class="text-left px-3 py-2 rounded bg-white/10 hover:bg-white/20">Facilities</button>
+          <a href="#placement-section" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Placement</a>
+          <button type="button" data-info-topic="collaboration" class="text-left px-3 py-2 rounded bg-white/10 hover:bg-white/20">Collaboration</button>
+          <a href="#gallery-section" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Gallery</a>
+          <a href="#footer-contact" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Announcement Ticker Bar -->
+    <div class="bg-accent-custom text-white text-xs sm:text-sm overflow-hidden border-b border-black/15">
+      <div class="max-w-7xl mx-auto flex items-center">
+        <div class="shrink-0 bg-amber-500 text-slate-950 font-extrabold px-3 py-2 uppercase tracking-wider text-xs z-10">
+          Latest Alert
+        </div>
+        <div class="overflow-hidden flex-1 py-2 px-3">
+          <div class="ticker-track gap-12 whitespace-nowrap font-medium">
+            <button type="button" data-notice-id="N0" data-notice-tab="notices" class="hover:underline">★ Viva Exam Schedule 2026 (20 Dec, 2026)</button>
+            <button type="button" data-notice-id="N1" data-notice-tab="notices" class="hover:underline">★ Notice Regarding Mandatory Identity Proof and Admit Card During Examinations (14 Dec, 2026)</button>
+            <button type="button" data-notice-id="N6" data-notice-tab="notices" class="hover:underline">★ Admission Notice (Agribusiness Management) Date Extended till 05.12.2026</button>
+            <button type="button" data-notice-id="N0" data-notice-tab="notices" class="hover:underline">★ Viva Exam Schedule 2026 (20 Dec, 2026)</button>
+            <button type="button" data-notice-id="N1" data-notice-tab="notices" class="hover:underline">★ Notice Regarding Mandatory Identity Proof and Admit Card During Examinations (14 Dec, 2026)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+
+      <!-- Hero Carousel + Latest News Sidebar -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Carousel (8 cols) -->
+        <div class="lg:col-span-8 relative rounded-2xl overflow-hidden shadow-lg bg-slate-900 min-h-[320px] sm:min-h-[430px] flex flex-col justify-end">
+          <img id="heroSlideImg" src="https://www.lnmipat.ac.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-13-at-17.32.09-1.jpeg" alt="LNMI Patna Official Event" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-transparent"></div>
+
+          <div class="relative z-10 p-5 sm:p-7 text-white">
+            <span id="heroSlideTag" class="inline-block px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider mb-2">Orientation 2026</span>
+            <h2 id="heroSlideTitle" class="text-xl sm:text-3xl font-extrabold leading-tight">Induction cum Orientation Program (AAGAAZ 2026)</h2>
+            <p id="heroSlideSubtitle" class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl">Welcoming the new batch of Management and Computer Applications students at LNMI Patna.</p>
+
+            <div class="flex items-center justify-between mt-4">
+              <div id="heroDots" class="flex items-center gap-1.5"></div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="heroPrevBtn" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur flex items-center justify-center transition" aria-label="Previous slide">
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button type="button" id="heroNextBtn" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur flex items-center justify-center transition" aria-label="Next slide">
+                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest News / Updates Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 surface-card border rounded-2xl shadow-sm flex flex-col overflow-hidden max-h-[430px]">
+          <div class="bg-primary-custom text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-amber-400"></i>
+              <span>Latest News / Updates</span>
+            </div>
+            <a href="#notice-board-section" class="text-xs text-amber-300 hover:underline font-semibold">View More</a>
+          </div>
+          <div id="latestNewsList" class="p-2.5 overflow-y-auto divide-y divide-slate-100 flex-1 space-y-1"></div>
+        </aside>
+      </section>
+
+      <!-- Real Leadership Photos Section -->
+      <section id="leadership-section">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-primary-custom flex items-center gap-2">
+            <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+            Institute Leadership
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-card border rounded-xl p-5 shadow-sm text-center hover:shadow-md transition">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2026/04/samart3.jpg" alt="Shri Samrat Choudhary" data-fallback-img="1" class="w-24 h-24 mx-auto rounded-full object-cover object-top border-2 border-gold-custom shadow-sm bg-slate-100" />
+            <div class="text-xs font-bold uppercase tracking-wider text-accent-custom mt-3">Chairman</div>
+            <h3 class="text-base font-bold mt-1">Shri Samrat Choudhary</h3>
+            <p class="text-xs text-muted-custom mt-1">Honourable Chief Minister</p>
+          </div>
+          <div class="surface-card border rounded-xl p-5 shadow-sm text-center hover:shadow-md transition">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2026/06/nitishmishra.jpeg" alt="Shri Nitish Mishra" data-fallback-img="1" class="w-24 h-24 mx-auto rounded-full object-cover object-top border-2 border-gold-custom shadow-sm bg-slate-100" />
+            <div class="text-xs font-bold uppercase tracking-wider text-accent-custom mt-3">Acting Chairman</div>
+            <h3 class="text-base font-bold mt-1">Shri Nitish Mishra</h3>
+            <p class="text-xs text-muted-custom mt-1">Honourable Minister of Housing &amp; Urban Development, and Minister of IT</p>
+          </div>
+          <div class="surface-card border rounded-xl p-5 shadow-sm text-center hover:shadow-md transition">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2025/09/lnmidirector-scaled.jpg" alt="Dr. N. Vijaya Lakshmi" data-fallback-img="1" class="w-24 h-24 mx-auto rounded-full object-cover object-top border-2 border-gold-custom shadow-sm bg-slate-100" />
+            <div class="text-xs font-bold uppercase tracking-wider text-accent-custom mt-3">Director</div>
+            <h3 class="text-base font-bold mt-1">Dr. N. Vijaya Lakshmi</h3>
+            <p class="text-xs text-muted-custom mt-1">I.A.S.</p>
+          </div>
+          <div class="surface-card border rounded-xl p-5 shadow-sm text-center hover:shadow-md transition">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2026/10/director26.jpg" alt="Sudhanshu Shekhar" data-fallback-img="1" class="w-24 h-24 mx-auto rounded-full object-cover object-top border-2 border-gold-custom shadow-sm bg-slate-100" />
+            <div class="text-xs font-bold uppercase tracking-wider text-accent-custom mt-3">Registrar</div>
+            <h3 class="text-base font-bold mt-1">Sudhanshu Shekhar</h3>
+            <p class="text-xs text-muted-custom mt-1">B.A.S.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Welcome / About Institute + Real Campus Photo -->
+      <section id="about-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 surface-card border rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-primary-custom">
+              Welcome to L. N. Mishra Institute of Economic Development &amp; Social Change
+            </h2>
+          </div>
+          <p class="text-sm leading-relaxed text-muted-custom">
+            “Bihar Institute of Economic Development” was established in 1973 to carry out research aimed at facilitating socio-economic development. In 1975, to preserve the memory of late Lalit Narayan Mishra, the then Union Railway Minister, the Institute was renamed as “Lalit Narayan Mishra Institute of Economic Development and Social Change (LNMI)” and very soon it diversified into education with courses in Office Management, Business Management, Marketing &amp; Sales Management and Personnel Management &amp; Industrial Relations. As the demand for the various Management Programmes changed with time, some of these courses were dropped, others modified, and new ones added. Later on, the Institute was taken over by the Government of Bihar. Presently, the Institute offers courses in Management and Computer Science with appropriate support systems.
+          </p>
+          <div id="aboutExtraText" class="hidden mt-3 text-sm leading-relaxed text-muted-custom space-y-2.5">
+            <p>
+              The Institute's campus is centrally located at 1, Nehru Marg, Patna, west of Patna High Court and south of Patna Women's College. Glorious existence for over 40 years itself reflects its excellent success in the areas of Management and Computer Education, Research and Training not only inside the country but abroad also.
+            </p>
+            <p>
+              The Institute is equipped with six state-of-the-art air-conditioned computer centers with Broad-Band and Leased Line based Internet facility round the clock; a very rich air-conditioned library with sitting capacity of more than 100, where a large number of books, magazines, periodicals, and journals of national and international repute are available. An on-line computer training center has been established under the Capacity Building Programme, Department of Information Technology, Govt. of India to impart computer training to Govt. of Bihar employees of various levels.
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button type="button" id="aboutReadMoreBtn" class="px-4 py-2 rounded-lg bg-primary-custom text-white text-xs font-semibold hover:opacity-95 transition">
+              Read More
+            </button>
+            <button type="button" data-info-topic="mission" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition">
+              Mission &amp; Vision
+            </button>
+          </div>
+        </div>
+
+        <!-- Real LNMI Campus Card + Quick Action Buttons (4 cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="surface-card border rounded-2xl overflow-hidden shadow-sm">
+            <img src="assets/campus_real.jpg" alt="L. N. Mishra Institute, Patna Main Building" class="w-full h-44 object-cover" />
+            <div class="p-3.5">
+              <div class="text-xs font-bold text-accent-custom uppercase tracking-wider">Main Campus</div>
+              <div class="text-sm font-bold text-primary-custom mt-0.5">1, Nehru Marg, Bailey Road, Patna</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-open-modal="grievanceModal" class="surface-card border rounded-xl p-3 shadow-sm hover:border-amber-400 transition text-left">
+              <div class="font-bold text-xs text-primary-custom">Open Grievance</div>
+              <div class="text-[11px] text-muted-custom mt-0.5">Register / Track</div>
+            </button>
+            <button type="button" data-info-topic="examForm" class="surface-card border rounded-xl p-3 shadow-sm hover:border-amber-400 transition text-left">
+              <div class="font-bold text-xs text-primary-custom">Online Exam Form</div>
+              <div class="text-[11px] text-muted-custom mt-0.5">exam.lnmipat.ac.in</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Services with Official LNMI Card Images -->
+      <section id="services-section">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button type="button" data-open-modal="grievanceModal" class="text-left surface-card border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition group">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2024/03/1520111531616.jpg" alt="Grievance Portal" data-fallback-img="1" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300" />
+            <div class="p-4">
+              <h3 class="text-sm font-extrabold text-primary-custom">Grievance Portal</h3>
+              <p class="text-xs text-muted-custom mt-1">Submit or track student, teaching &amp; staff grievances online.</p>
+            </div>
+          </button>
+
+          <a href="#notice-board-section" class="text-left surface-card border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition group block">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/04/admission-open-2023.jpg" alt="Admission 2026" data-fallback-img="1" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300" />
+            <div class="p-4">
+              <h3 class="text-sm font-extrabold text-primary-custom">Admission 2026</h3>
+              <p class="text-xs text-muted-custom mt-1">MBA, MBA-IB, HRD, Finance, LSCM, ABM, MCA, BBA &amp; BCA.</p>
+            </div>
+          </a>
+
+          <a href="#placement-section" class="text-left surface-card border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition group block">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2021/09/TPO.jpg" alt="Training and Placement" data-fallback-img="1" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300" />
+            <div class="p-4">
+              <h3 class="text-sm font-extrabold text-primary-custom">Training &amp; Placement</h3>
+              <p class="text-xs text-muted-custom mt-1">Strong partnerships amongst students, alumni, faculty, and industries.</p>
+            </div>
+          </a>
+
+          <button type="button" data-info-topic="facilities" class="text-left surface-card border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition group">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2021/09/1.jpg" alt="LNMI Central Library" data-fallback-img="1" class="w-full h-36 object-cover group-hover:scale-105 transition duration-300" />
+            <div class="p-4">
+              <h3 class="text-sm font-extrabold text-primary-custom">Central Library</h3>
+              <p class="text-xs text-muted-custom mt-1">Among the richest libraries in Bihar with 100+ AC seating capacity.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <button type="button" data-info-topic="career" class="text-left surface-card border rounded-xl p-4 shadow-sm hover:border-amber-400 transition flex items-center gap-3.5">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/05/images.jpg" alt="Career Guidance Center" data-fallback-img="1" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-slate-200" />
+            <div>
+              <div class="font-bold text-sm text-primary-custom">Career Guidance Center</div>
+              <div class="text-xs text-muted-custom mt-0.5">Mentoring, workshops &amp; career preparation</div>
+            </div>
+          </button>
+
+          <button type="button" data-info-topic="examForm" class="text-left surface-card border rounded-xl p-4 shadow-sm hover:border-amber-400 transition flex items-center gap-3.5">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/lnmi-icon.png" alt="Online Examination Form Filling" data-fallback-img="1" class="w-16 h-16 rounded-lg object-contain p-1 shrink-0 border border-slate-200 bg-white" />
+            <div>
+              <div class="font-bold text-sm text-primary-custom">Online Examination Form Filling</div>
+              <div class="text-xs text-muted-custom mt-0.5">Official Exam Portal &amp; Admit Card downloads</div>
+            </div>
+          </button>
+
+          <button type="button" data-info-topic="erpFee" class="text-left surface-card border rounded-xl p-4 shadow-sm hover:border-amber-400 transition flex items-center gap-3.5">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2021/08/online-payments.jpg" alt="Fee Payment ERP" data-fallback-img="1" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-slate-200" />
+            <div>
+              <div class="font-bold text-sm text-primary-custom">Fee Payment (ERP)</div>
+              <div class="text-xs text-muted-custom mt-0.5">ERP College Automation System online payment</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tabbed Notice Board + Important Links -->
+      <section id="notice-board-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 surface-card border rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-lg font-extrabold text-primary-custom flex items-center gap-2">
+              <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+              Notice Board &amp; Announcements
+            </h2>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="noticeSearchInput" type="search" placeholder="Search notices..." class="pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-300 w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="px-4 pt-3 border-b border-slate-200 flex flex-wrap gap-1">
+            <button type="button" data-tab-btn="notices">Notices</button>
+            <button type="button" data-tab-btn="tenders">Tenders</button>
+            <button type="button" data-tab-btn="advertisement">Advertisement</button>
+            <button type="button" data-tab-btn="placement">Placement</button>
+            <button type="button" data-tab-btn="awards">Awards</button>
+            <button type="button" data-tab-btn="archive">Archive</button>
+          </div>
+
+          <div id="tabbedNoticesList" class="max-h-[420px] overflow-y-auto"></div>
+        </div>
+
+        <!-- Important Links Panel -->
+        <aside id="important-links" class="lg:col-span-4 surface-card border rounded-2xl shadow-sm p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-primary-custom flex items-center gap-2 mb-4">
+              <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+              Important Links
+            </h2>
+            <div class="space-y-2.5 text-sm">
+              <button type="button" data-info-topic="affiliation" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-slate-50 transition">
+                <span class="font-semibold">AICTE Video &amp; Approvals</span>
+                <i data-lucide="external-link" class="w-4 h-4 text-muted-custom"></i>
+              </button>
+              <button type="button" data-info-topic="academics" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-slate-50 transition">
+                <span class="font-semibold">Anti-Ragging Compliance</span>
+                <i data-lucide="shield-check" class="w-4 h-4 text-muted-custom"></i>
+              </button>
+              <button type="button" data-info-topic="academics" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-slate-50 transition">
+                <span class="font-semibold">Syllabus &amp; Academic Calendar</span>
+                <i data-lucide="book-marked" class="w-4 h-4 text-muted-custom"></i>
+              </button>
+              <a href="#notice-board-section" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-slate-50 transition">
+                <span class="font-semibold">Admission 2026</span>
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-muted-custom"></i>
+              </a>
+              <button type="button" data-info-topic="mission" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-slate-50 transition">
+                <span class="font-semibold">Mission &amp; Vision</span>
+                <i data-lucide="target" class="w-4 h-4 text-muted-custom"></i>
+              </button>
+              <button type="button" data-info-topic="academics" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-slate-50 transition">
+                <span class="font-semibold">List of Holidays</span>
+                <i data-lucide="calendar-days" class="w-4 h-4 text-muted-custom"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-xl overflow-hidden border border-slate-200">
+            <img src="assets/techverse_cdac.jpg" alt="LNMI Patna MoU Signed with C-DAC at Tech-Verse 2026" class="w-full h-44 object-cover object-top" />
+            <div class="p-3 bg-slate-50 text-xs text-muted-custom">
+              <strong class="text-primary-custom block">Tech-Verse 2026 — MoU Signed with C-DAC</strong>
+              Among only three institutions in Bihar (LNMI, CIMP &amp; CNLU) signing MoUs with C-DAC.
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Institute Statistics Strip (Exact numbers from official HTML data-to attributes) -->
+      <section class="bg-primary-custom text-white rounded-2xl p-6 sm:p-8 shadow-md">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-amber-400">3000</div>
+            <div class="text-xs sm:text-sm uppercase tracking-wider text-slate-200 mt-1 font-semibold">Students</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-amber-400">4</div>
+            <div class="text-xs sm:text-sm uppercase tracking-wider text-slate-200 mt-1 font-semibold">Departments</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-amber-400">5</div>
+            <div class="text-xs sm:text-sm uppercase tracking-wider text-slate-200 mt-1 font-semibold">Projects</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-amber-400">8</div>
+            <div class="text-xs sm:text-sm uppercase tracking-wider text-slate-200 mt-1 font-semibold">Courses</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Placement Partners with Real Logos -->
+      <section id="placement-section" class="surface-card border rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <h2 class="text-lg sm:text-xl font-extrabold text-primary-custom flex items-center gap-2">
+            <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+            Placement Partners
+          </h2>
+          <span class="text-xs text-muted-custom">Key corporate recruiters associated with LNMI Patna</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-white flex flex-col items-center justify-between gap-2">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/images2.jpg" alt="Bajaj Allianz" data-fallback-img="1" class="h-14 w-full object-contain" />
+            <span class="font-bold text-xs text-slate-800">BAJAJ ALLIANZ</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-white flex flex-col items-center justify-between gap-2">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/download-2.png" alt="MRF Tyres" data-fallback-img="1" class="h-14 w-full object-contain" />
+            <span class="font-bold text-xs text-slate-800">MRF Tyres</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-white flex flex-col items-center justify-between gap-2">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/download-1.png" alt="TATA-AIG" data-fallback-img="1" class="h-14 w-full object-contain" />
+            <span class="font-bold text-xs text-slate-800">TATA-AIG</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-white flex flex-col items-center justify-between gap-2">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/channels4_profile.jpg" alt="ICICI Bank" data-fallback-img="1" class="h-14 w-full object-contain" />
+            <span class="font-bold text-xs text-slate-800">ICICI Bank</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-white flex flex-col items-center justify-between gap-2">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/download.png" alt="HDFC Bank" data-fallback-img="1" class="h-14 w-full object-contain" />
+            <span class="font-bold text-xs text-slate-800">HDFC Bank</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-white flex flex-col items-center justify-between gap-2">
+            <img src="https://www.lnmipat.ac.in/wp-content/uploads/2023/03/download-3.png" alt="Bisleri" data-fallback-img="1" class="h-14 w-full object-contain" />
+            <span class="font-bold text-xs text-slate-800">Bisleri</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest Images Gallery (Real Uploaded + Official Photos) -->
+      <section id="gallery-section">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-primary-custom flex items-center gap-2">
+            <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+            Latest Campus Images
+          </h2>
+          <a href="https://www.lnmipat.ac.in/image-galleries/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-accent-custom hover:underline">View All &rarr;</a>
+        </div>
+        <div id="latestImagesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- Featured Videos -->
+      <section id="videos-section">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-primary-custom flex items-center gap-2">
+            <span class="w-1.5 h-6 rounded bg-accent-custom inline-block"></span>
+            Featured Videos
+          </h2>
+          <a href="https://www.lnmipat.ac.in/videos/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-accent-custom hover:underline">Official Videos &rarr;</a>
+        </div>
+        <div id="featuredVideosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer-contact" class="bg-primary-dark-custom text-slate-300 mt-10 border-t-4 border-gold-custom">
+      <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+        <div>
+          <h3 class="text-white font-bold text-base mb-3">Location</h3>
+          <p class="leading-relaxed text-slate-300">
+            L. N. Mishra Institute,<br />
+            1, Nehru Marg, Bailey Road,<br />
+            Patna – 800001, Bihar, India
+          </p>
+          <p class="text-xs text-slate-400 mt-2">West of Patna High Court &amp; South of Patna Women's College</p>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-base mb-3">Contact Us</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li class="flex items-start gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>0612 – 2505200, 2504500</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>lnmipat@gmail.com</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="file-check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>Document Verification: documentverification@lnmipat.ac.in</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-base mb-3">Quick Links</h3>
+          <ul class="grid grid-cols-2 gap-1.5 text-xs">
+            <li><button type="button" data-info-topic="academics" class="hover:text-amber-300">Academic Calendar</button></li>
+            <li><button type="button" data-info-topic="academics" class="hover:text-amber-300">Vocational Courses</button></li>
+            <li><a href="#notice-board-section" class="hover:text-amber-300">Admission</a></li>
+            <li><button type="button" data-info-topic="examForm" class="hover:text-amber-300">Examination</button></li>
+            <li><a href="#placement-section" class="hover:text-amber-300">Placement</a></li>
+            <li><a href="#gallery-section" class="hover:text-amber-300">Gallery</a></li>
+            <li><button type="button" data-open-modal="inquiryModal" class="hover:text-amber-300">Inquiry Form</button></li>
+            <li><button type="button" data-open-modal="feedbackModal" class="hover:text-amber-300">Feedback</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-base mb-3">Follow Us On Social Network</h3>
+          <div class="space-y-2 text-xs">
+            <a href="https://twitter.com/Lnmishrainst" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition">
+              <div class="font-semibold text-white">Twitter @ LNMI</div>
+              <div class="text-slate-400 mt-0.5">Tweets by @Lnmishrainst</div>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100091854998832" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition">
+              <div class="font-semibold text-white">Facebook @ LNMI</div>
+              <div class="text-slate-400 mt-0.5">Official Campus Updates &amp; Events</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 bg-black/25">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <div>&copy; Copyright 2023 L.N.M.I &bull; Portal Replica of <a href="https://www.lnmipat.ac.in/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">lnmipat.ac.in</a></div>
+          <div class="flex items-center gap-4">
+            <span class="px-2.5 py-0.5 rounded bg-white/10 text-amber-300 font-mono font-bold">VISITORS: 6086517</span>
+            <button type="button" data-info-topic="affiliation" class="hover:text-white">Privacy Policy</button>
+            <a href="#top" class="hover:text-white">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <!-- Modal: Change Site Settings -->
+  <div id="settingsModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-primary-custom">Change Site Settings</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <label for="themeSelect" class="block font-semibold mb-1.5">Change Site Theme</label>
+          <select id="themeSelect" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+            <option value="classic">Classic LNMI Navy (Default)</option>
+            <option value="cerulean">Cerulean</option>
+            <option value="darkly">Darkly (Dark Mode)</option>
+            <option value="flatly">Flatly</option>
+            <option value="lux">Lux</option>
+            <option value="sandstone">Sandstone</option>
+            <option value="united">United</option>
+          </select>
+        </div>
+        <div>
+          <span class="block font-semibold mb-1.5">Change Site Width</span>
+          <div class="flex items-center gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="siteWidth" id="widthFull" checked /> Full Width
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="siteWidth" id="widthBoxed" /> Not Full Width (Boxed)
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" data-close-modal class="px-4 py-2 rounded-lg bg-primary-custom text-white text-sm font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Inquiry Form -->
+  <div id="inquiryModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-primary-custom">Inquiry Form</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-muted-custom mb-4">If you have any questions, please do ask us by filling the form below.</p>
+      <form id="inquiryFormEl" class="space-y-3 text-sm">
+        <input name="name" type="text" required placeholder="Your Name" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="phone" type="tel" required placeholder="Phone Number" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="email" type="email" required placeholder="Email Address" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <textarea name="message" rows="3" required placeholder="Your Message" class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-primary-custom text-white text-xs font-semibold">Submit Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Open Grievance -->
+  <div id="grievanceModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-extrabold text-primary-custom">Grievance Registration</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-accent-custom font-semibold mb-4">All fields are mandatory.</p>
+      <form id="grievanceFormEl" class="space-y-3 text-sm">
+        <input name="fullName" type="text" required placeholder="Full Name" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input name="email" type="email" required placeholder="Email Address" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+          <input name="mobile" type="tel" required placeholder="Mobile Number (+91)" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select name="category" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+            <option value="Student">Student</option>
+            <option value="Teaching Staff">Teaching Staff</option>
+            <option value="Non Teaching Staff">Non Teaching Staff</option>
+            <option value="Others">Others</option>
+          </select>
+          <select name="caste" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+            <option value="General">General</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+            <option value="BC-I">BC-I</option>
+            <option value="BC-II">BC-II</option>
+            <option value="EWS">EWS</option>
+          </select>
+        </div>
+        <input name="subject" type="text" required placeholder="Subject" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <textarea name="details" rows="3" required placeholder="Grievance Details" class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-accent-custom text-white text-xs font-semibold">Submit Grievance</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Track Grievance -->
+  <div id="trackGrievanceModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-primary-custom">Track Grievance</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="trackGrievanceFormEl" class="space-y-3 text-sm">
+        <label for="trackNumberInput" class="block text-xs text-muted-custom">Enter Grievance Tracking Number (e.g., <code>LNMI-2026-1001</code>)</label>
+        <input id="trackNumberInput" type="text" required placeholder="LNMI-2026-1001" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-primary-custom text-white text-xs font-semibold">Track Status</button>
+        </div>
+      </form>
+      <div id="trackGrievanceResult" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Feedback -->
+  <div id="feedbackModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-primary-custom">Feedback</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="feedbackFormEl" class="space-y-3 text-sm">
+        <input name="name" type="text" required placeholder="Name" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="email" type="email" required placeholder="Email Address" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="mobile" type="tel" required placeholder="Mobile Number" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="subject" type="text" required placeholder="Subject" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <textarea name="feedback" rows="3" required placeholder="Your Feedback" class="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-primary-custom text-white text-xs font-semibold">Submit Feedback</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: LMS Login -->
+  <div id="lmsLoginModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="lmsRoleTitle" class="text-lg font-extrabold text-primary-custom">Student Login</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="lmsLoginFormEl" class="space-y-3 text-sm">
+        <input type="text" required placeholder="Registration / User ID" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input type="password" required placeholder="Password" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-accent-custom text-white text-xs font-semibold">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Info / Notice Detail -->
+  <div id="infoModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <span id="infoModalBadge" class="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 mb-1.5">Notice</span>
+          <h3 id="infoModalTitle" class="text-lg font-extrabold text-primary-custom leading-snug">Details</h3>
+        </div>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p id="infoModalBody" class="text-sm text-muted-custom leading-relaxed mt-2"></p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <a id="infoModalLink" href="https://www.lnmipat.ac.in/" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition">Open Official Link</a>
+        <button type="button" data-close-modal class="px-4 py-2 rounded-lg bg-primary-custom text-white text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Gallery Lightbox -->
+  <div id="lightboxModal" class="portal-modal hidden fixed inset-0 z-50 bg-black/80 items-center justify-center p-4">
+    <div class="surface-card border rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+        <h3 id="lightboxTitle" class="text-sm font-bold text-primary-custom">Campus Image</h3>
+        <button type="button" data-close-modal class="p-1 rounded hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="lightboxImg" src="assets/campus_real.jpg" alt="LNMI Campus Preview" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
